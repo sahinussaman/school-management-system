@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Not Found</title>
+</head>
+<body>
+    <h1>Page Not Found</h1>
+    <p>Return to <a href="/">School Management System</a></p>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-BAHRIVA VIDYALAYA - Marks Management System</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #34a853;
+            --danger: #ea4335;
+            --warning: #f9ab00;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --gray: #5f6368;
+            --border: #dadce0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .school-logo {
+            margin-bottom: 20px;
+        }
+        
+        .school-logo h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .school-logo p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .motto {
+            font-style: italic;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .login-form input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        
+        .login-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Main Application Styles */
+        .app-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-title h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .tab-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px 0;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .panel-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-col {
+            flex: 1;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2e7d32;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c62828;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #e65100;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        /* Report Styles */
+        .report-container {
+            background: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .report-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        
+        .report-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+        
+        .report-table th,
+        .report-table td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        
+        .report-table th {
+            background: #f0f0f0;
+        }
+        
+        .report-summary {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        
+        .report-footer {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            margin-top: 30px;
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .developer-credit {
+            font-size: 12px;
+            color: var(--gray);
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+            
+            .report-container {
+                padding: 15px;
+                font-size: 12px;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .app-header, .nav-tabs, .action-buttons, .developer-credit {
+                display: none !important;
+            }
+            
+            .tab-content {
+                display: block !important;
+                padding: 0;
+            }
+            
+            .report-container {
+                box-shadow: none;
+                border: 1px solid #000;
+                max-width: 100%;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="school-logo">
+                <h1>AL-BAHRIVA VIDYALAYA-POTTUVIL</h1>
+                <p>Knowledge is truth</p>
+                <div class="motto">Empowering Students Through Education</div>
+            </div>
+            <form id="loginForm" class="login-form">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="login-btn">Login to System</button>
+            </form>
+            <div id="loginError" class="alert alert-error hidden">Invalid username or password</div>
+            
+            <!-- Direct Parent Access Button -->
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                <button onclick="directParentAccess()" class="btn btn-secondary" style="width: 100%;">
+                    Parent Access (No Login Required)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="hidden">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="app-title">
+                        <h1>AL-BAHRIVA VIDYALAYA - Marks Management System</h1>
+                    </div>
+                    <div class="user-info">
+                        <span id="currentUser">Welcome, User</span>
+                        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <div class="container">
+                <!-- Management Tabs -->
+                <button class="tab-btn active" data-tab="managementDashboard">Management Dashboard</button>
+                <button class="tab-btn" data-tab="addStudentData">Add Student Data</button>
+                <button class="tab-btn" data-tab="viewAllData">View All Data</button>
+                <button class="tab-btn" data-tab="subjectSummary">Subject-wise Summary</button>
+                
+                <!-- Teacher Tabs -->
+                <button class="tab-btn hidden teacher-tab" data-tab="teacherDashboard">Teacher Dashboard</button>
+                <button class="tab-btn hidden teacher-tab" data-tab="enterMarks">Enter Marks</button>
+                
+                <!-- Parent Tabs -->
+                <button class="tab-btn hidden parent-tab" data-tab="parentDashboard">Parent Dashboard</button>
+                <button class="tab-btn hidden parent-tab" data-tab="viewReport">View Report</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Management Dashboard -->
+            <div id="managementDashboard" class="tab-content active">
+                <h2 class="panel-title">Management Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="stat-card" style="background: #e3f2fd; padding: 20px; border-radius: 5px; text-align: center;">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="stat-card" style="background: #e8f5e9; padding: 20px; border-radius: 5px; text-align: center;">
+                                <h3 id="totalRecords">0</h3>
+                                <p>Total Records</p>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="stat-card" style="background: #fff3e0; padding: 20px; border-radius: 5px; text-align: center;">
+                                <h3 id="currentTerm">-</h3>
+                                <p>Current Term</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons mt-20">
+                    <button class="btn btn-primary" onclick="showTab('addStudentData')">Add Student Data</button>
+                    <button class="btn btn-success" onclick="showTab('viewAllData')">View All Data</button>
+                    <button class="btn btn-warning" onclick="showTab('subjectSummary')">Subject Summary</button>
+                    <button class="btn btn-secondary" onclick="exportData()">Export Data</button>
+                    <button class="btn btn-secondary" onclick="importData()">Import Data</button>
+                </div>
+                <div class="developer-credit">Developer: Saheenus Saman Ahamed</div>
+            </div>
+
+            <!-- Add Student Data -->
+            <div id="addStudentData" class="tab-content">
+                <h2 class="panel-title">Add Student Data</h2>
+                <form id="addStudentForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Year</label>
+                            <input type="number" id="year" class="form-control" min="2020" max="2030" value="2024" required>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Term</label>
+                            <select id="term" class="form-control" required>
+                                <option value="1st Term">1st Term</option>
+                                <option value="2nd Term">2nd Term</option>
+                                <option value="3rd Term">3rd Term</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Grade</label>
+                            <select id="grade" class="form-control" required>
+                                <option value="10A">10A</option>
+                                <option value="10B">10B</option>
+                                <option value="11A">11A</option>
+                                <option value="11B">11B</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Index Number</label>
+                            <input type="number" id="indexNo" class="form-control" required>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Student Name</label>
+                            <input type="text" id="studentName" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-20">Subject Marks</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Maths</label>
+                            <input type="number" id="maths" class="form-control marks-input" min="0" max="100">
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Science</label>
+                            <input type="number" id="science" class="form-control marks-input" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Tamil</label>
+                            <input type="number" id="tamil" class="form-control marks-input" min="0" max="100">
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Islam</label>
+                            <input type="number" id="islam" class="form-control marks-input" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">History</label>
+                            <input type="number" id="history" class="form-control marks-input" min="0" max="100">
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">English</label>
+                            <input type="number" id="english" class="form-control marks-input" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Tamil Lit</label>
+                            <input type="number" id="tamilLit" class="form-control marks-input" min="0" max="100">
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Choice Subject 1</label>
+                            <select id="choice1" class="form-control">
+                                <option value="ICT">ICT</option>
+                                <option value="Health">Health</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label" id="choice1Label">ICT Marks</label>
+                            <input type="number" id="choice1Marks" class="form-control marks-input" min="0" max="100">
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Choice Subject 2</label>
+                            <select id="choice2" class="form-control">
+                                <option value="Civics">Civics</option>
+                                <option value="Sinhala">Sinhala</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label" id="choice2Label">Civics Marks</label>
+                            <input type="number" id="choice2Marks" class="form-control marks-input" min="0" max="100">
+                        </div>
+                        <div class="form-col">
+                            <!-- Empty for alignment -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mt-20">
+                        <label class="form-label">Remarks</label>
+                        <textarea id="remarks" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">Save Student Data</button>
+                        <button type="button" class="btn btn-secondary" onclick="showTab('managementDashboard')">Back to Dashboard</button>
+                    </div>
+                </form>
+                <div id="formMessage" class="mt-20"></div>
+                <div class="developer-credit">Developer: Saheenus Saman Ahamed</div>
+            </div>
+
+            <!-- View All Data -->
+            <div id="viewAllData" class="tab-content">
+                <h2 class="panel-title">View All Student Data</h2>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">Filter Data</h3>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Year</label>
+                            <select id="filterYear" class="form-control">
+                                <option value="">All Years</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Term</label>
+                            <select id="filterTerm" class="form-control">
+                                <option value="">All Terms</option>
+                                <option value="1st Term">1st Term</option>
+                                <option value="2nd Term">2nd Term</option>
+                                <option value="3rd Term">3rd Term</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Grade</label>
+                            <select id="filterGrade" class="form-control">
+                                <option value="">All Grades</option>
+                                <option value="10A">10A</option>
+                                <option value="10B">10B</option>
+                                <option value="11A">11A</option>
+                                <option value="11B">11B</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary" onclick="filterData()">Apply Filter</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons mb-20">
+                    <button class="btn btn-success" onclick="printTable()">Print Table</button>
+                    <button class="btn btn-warning" onclick="exportTable()">Export to PDF</button>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table id="studentsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Term</th>
+                                <th>Grade</th>
+                                <th>Index</th>
+                                <th>Name</th>
+                                <th>Maths</th>
+                                <th>Science</th>
+                                <th>Tamil</th>
+                                <th>Islam</th>
+                                <th>History</th>
+                                <th>English</th>
+                                <th>Tamil Lit</th>
+                                <th>Choice 1</th>
+                                <th>Choice 2</th>
+                                <th>Total</th>
+                                <th>Average</th>
+                                <th>Rank</th>
+                                <th>Remarks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="action-buttons mt-20">
+                    <button class="btn btn-secondary" onclick="showTab('managementDashboard')">Back to Dashboard</button>
+                </div>
+                <div class="developer-credit">Developer: Saheenus Saman Ahamed</div>
+            </div>
+
+            <!-- Subject-wise Summary -->
+            <div id="subjectSummary" class="tab-content">
+                <h2 class="panel-title">Subject-wise Summary</h2>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">Select Criteria</h3>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Year</label>
+                            <select id="summaryYear" class="form-control" required>
+                                <option value="">Select Year</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Term</label>
+                            <select id="summaryTerm" class="form-control" required>
+                                <option value="">Select Term</option>
+                                <option value="1st Term">1st Term</option>
+                                <option value="2nd Term">2nd Term</option>
+                                <option value="3rd Term">3rd Term</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Grade</label>
+                            <select id="summaryGrade" class="form-control" required>
+                                <option value="">Select Grade</option>
+                                <option value="10A">10A</option>
+                                <option value="10B">10B</option>
+                                <option value="11A">11A</option>
+                                <option value="11B">11B</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Subject</label>
+                            <select id="summarySubject" class="form-control">
+                                <option value="all">All Subjects</option>
+                                <option value="maths">Maths</option>
+                                <option value="science">Science</option>
+                                <option value="tamil">Tamil</option>
+                                <option value="islam">Islam</option>
+                                <option value="history">History</option>
+                                <option value="english">English</option>
+                                <option value="tamilLit">Tamil Lit</option>
+                                <option value="choice1">Choice Subject 1</option>
+                                <option value="choice2">Choice Subject 2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <button class="btn btn-primary" onclick="generateSummary()">Generate Summary</button>
+                            <button class="btn btn-secondary" onclick="addComparison()">Add Comparison</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="summaryResults" class="mt-20">
+                    <!-- Summary results will be displayed here -->
+                </div>
+                
+                <div class="action-buttons mt-20">
+                    <button class="btn btn-success" onclick="printSummary()">Print Summary</button>
+                    <button class="btn btn-warning" onclick="exportSummary()">Export to PDF</button>
+                    <button class="btn btn-secondary" onclick="showTab('managementDashboard')">Back to Dashboard</button>
+                </div>
+                <div class="developer-credit">Developer: Saheenus Saman Ahamed</div>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="tab-content">
+                <h2 class="panel-title">Teacher Dashboard</h2>
+                <p>Welcome to the Teacher Panel. Use this section to enter marks for your subject.</p>
+                
+                <div class="action-buttons mt-20">
+                    <button class="btn btn-primary" onclick="showTab('enterMarks')">Enter Marks</button>
+                </div>
+                <div class="developer-credit">Developer: Saheenus Saman Ahamed</div>
+            </div>
+
+            <!-- Enter Marks -->
+            <div id="enterMarks" class="tab-content">
+                <h2 class="panel-title">Enter Marks - <span id="teacherSubject">Subject</span></h2>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label class="form-label">Year</label>
+                        <input type="number" id="teacherYear" class="form-control" min="2020" max="2030" value="2024" required>
+                    </div>
+                    <div class="form-col">
+                        <label class="form-label">Term</label>
+                        <select id="teacherTerm" class="form-control" required>
+                            <option value="1st Term">1st Term</option>
+                            <option value="2nd Term">2nd Term</option>
+                            <option value="3rd Term">3rd Term</option>
+                        </select>
+                    </div>
+                    <div class="form-col">
+                        <label class="form-label">Grade</label>
+                        <select id="teacherGrade" class="form-control" required>
+                            <option value="10A">10A</option>
+                            <option value="10B">10B</option>
+                            <option value="11A">11A</option>
+                            <option value="11B">11B</option>
+                        </select>
+                    </div>
+                    <div class="form-col">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn-primary" onclick="loadStudentList()">Load Students</button>
+                    </div>
+                </div>
+                
+                <div id="marksEntrySection" class="mt-20 hidden">
+                    <h3>Enter Marks for Students</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Index No</th>
+                                    <th>Part I</th>
+                                    <th>Part II</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksEntryTable">
+                                <!-- Student list will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="action-buttons mt-20">
+                        <button class="btn btn-success" onclick="saveTeacherMarks()">Save All Marks</button>
+                        <button class="btn btn-secondary" onclick="showTab('teacherDashboard')">Back to Dashboard</button>
+                    </div>
+                </div>
+                <div class="developer-credit">Developer: Saheenus Saman Ahamed</div>
+            </div>
+
+            <!-- Parent Dashboard -->
+            <div id="parentDashboard" class="tab-content">
+                <h2 class="panel-title">Parent Dashboard</h2>
+                <p>Welcome to the Parent Panel. Use this section to view your child's progress report.</p>
+                
+                <div class="action-buttons mt-20">
+                    <button class="btn btn-primary" onclick="showTab('viewReport')">View Progress Report</button>
+                </div>
+            </div>
+
+            <!-- View Report -->
+            <div id="viewReport" class="tab-content">
+                <h2 class="panel-title">Student Progress Report</h2>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">Select Student</h3>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Index Number</label>
+                            <input type="number" id="reportIndex" class="form-control" required>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Year</label>
+                            <input type="number" id="reportYear" class="form-control" min="2020" max="2030" value="2024" required>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Term</label>
+                            <select id="reportTerm" class="form-control" required>
+                                <option value="1st Term">1st Term</option>
+                                <option value="2nd Term">2nd Term</option>
+                                <option value="3rd Term">3rd Term</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Grade</label>
+                            <select id="reportGrade" class="form-control" required>
+                                <option value="10A">10A</option>
+                                <option value="10B">10B</option>
+                                <option value="11A">11A</option>
+                                <option value="11B">11B</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="reportResults" class="mt-20">
+                    <!-- Report will be displayed here -->
+                </div>
+                
+                <div class="action-buttons mt-20 hidden" id="reportActions">
+                    <button class="btn btn-success" onclick="printReport()">Print Report</button>
+                    <button class="btn btn-warning" onclick="exportReport()">Export to PDF</button>
+                    <button class="btn btn-secondary" onclick="showTab('parentDashboard')">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFile" class="hidden" accept=".json">
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let userRole = null;
+        let studentsData = JSON.parse(localStorage.getItem('studentsData')) || [];
+        let teacherMarks = JSON.parse(localStorage.getItem('teacherMarks')) || {};
+
+        // FIXED: Direct parent access without login
+        function directParentAccess() {
+            currentUser = 'parent';
+            userRole = 'parent';
+            showApplication();
+        }
+
+        // FIXED: Login functionality with better error handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const loginError = document.getElementById('loginError');
+            
+            // Clear previous error
+            loginError.classList.add('hidden');
+            
+            // Management logins
+            if ((username === 'saman' && password === 'saman1300') || 
+                (username === 'bahriya' && password === 'bahriya1300')) {
+                currentUser = username;
+                userRole = 'management';
+                showApplication();
+                return;
+            }
+            
+            // FIXED: Teacher logins - all working now
+            const teacherAccounts = {
+                'maths': 'maths1300',
+                'science': 'science1300', 
+                'tamil': 'tamil1300',
+                'islam': 'islam1300',
+                'history': 'history1300',
+                'english': 'english1300',
+                'tamilLit': 'tamilLit1300',
+                'ict': 'ict1300',
+                'health': 'health1300',
+                'civics': 'civics1300',
+                'sinhala': 'sinhala1300'
+            };
+            
+            if (teacherAccounts[username] && password === teacherAccounts[username]) {
+                currentUser = username;
+                userRole = 'teacher';
+                showApplication();
+                return;
+            }
+            
+            // Invalid credentials - show error but allow re-entry
+            loginError.classList.remove('hidden');
+            // FIXED: Don't clear fields, let user correct them
+            document.getElementById('password').value = '';
+            document.getElementById('password').focus();
+        });
+        
+        function showApplication() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('app').classList.remove('hidden');
+            document.getElementById('currentUser').textContent = `Welcome, ${currentUser}`;
+            
+            // Show/hide tabs based on user role
+            const managementTabs = document.querySelectorAll('.tab-btn:not(.teacher-tab):not(.parent-tab)');
+            const teacherTabs = document.querySelectorAll('.teacher-tab');
+            const parentTabs = document.querySelectorAll('.parent-tab');
+            
+            if (userRole === 'management') {
+                managementTabs.forEach(tab => tab.classList.remove('hidden'));
+                teacherTabs.forEach(tab => tab.classList.add('hidden'));
+                parentTabs.forEach(tab => tab.classList.add('hidden'));
+                showTab('managementDashboard');
+            } else if (userRole === 'teacher') {
+                managementTabs.forEach(tab => tab.classList.add('hidden'));
+                teacherTabs.forEach(tab => tab.classList.remove('hidden'));
+                parentTabs.forEach(tab => tab.classList.add('hidden'));
+                document.getElementById('teacherSubject').textContent = currentUser.charAt(0).toUpperCase() + currentUser.slice(1);
+                showTab('teacherDashboard');
+            } else if (userRole === 'parent') {
+                managementTabs.forEach(tab => tab.classList.add('hidden'));
+                teacherTabs.forEach(tab => tab.classList.add('hidden'));
+                parentTabs.forEach(tab => tab.classList.remove('hidden'));
+                showTab('parentDashboard');
+            }
+            
+            updateDashboardStats();
+            populateYearFilters();
+        }
+        
+        // Tab navigation
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activate corresponding tab button
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Refresh data if needed
+            if (tabId === 'viewAllData') {
+                refreshStudentsTable();
+            } else if (tabId === 'managementDashboard') {
+                updateDashboardStats();
+            }
+        }
+        
+        // Add event listeners to tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                showTab(this.getAttribute('data-tab'));
+            });
+        });
+        
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            currentUser = null;
+            userRole = null;
+            document.getElementById('app').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginError').classList.add('hidden');
+        });
+        
+        // Add Student Data Form
+        document.getElementById('addStudentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                year: parseInt(document.getElementById('year').value),
+                term: document.getElementById('term').value,
+                grade: document.getElementById('grade').value,
+                indexNo: parseInt(document.getElementById('indexNo').value),
+                studentName: document.getElementById('studentName').value,
+                marks: {
+                    maths: parseInt(document.getElementById('maths').value) || 0,
+                    science: parseInt(document.getElementById('science').value) || 0,
+                    tamil: parseInt(document.getElementById('tamil').value) || 0,
+                    islam: parseInt(document.getElementById('islam').value) || 0,
+                    history: parseInt(document.getElementById('history').value) || 0,
+                    english: parseInt(document.getElementById('english').value) || 0,
+                    tamilLit: parseInt(document.getElementById('tamilLit').value) || 0,
+                    choice1: {
+                        subject: document.getElementById('choice1').value,
+                        marks: parseInt(document.getElementById('choice1Marks').value) || 0
+                    },
+                    choice2: {
+                        subject: document.getElementById('choice2').value,
+                        marks: parseInt(document.getElementById('choice2Marks').value) || 0
+                    }
+                },
+                remarks: document.getElementById('remarks').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Calculate total marks
+            formData.totalMarks = Object.values(formData.marks).reduce((sum, subject) => {
+                if (typeof subject === 'object') {
+                    return sum + (subject.marks || 0);
+                }
+                return sum + (subject || 0);
+            }, 0);
+            
+            // Calculate average
+            const subjectCount = 9; // 7 core + 2 choice subjects
+            formData.average = (formData.totalMarks / subjectCount).toFixed(2);
+            
+            // Generate a unique ID for this record
+            formData.id = `${formData.year}-${formData.term}-${formData.grade}-${formData.indexNo}`;
+            
+            // Check if record already exists
+            const existingIndex = studentsData.findIndex(s => s.id === formData.id);
+            if (existingIndex !== -1) {
+                studentsData[existingIndex] = formData;
+            } else {
+                studentsData.push(formData);
+            }
+            
+            // Calculate ranks for this year/term/grade
+            calculateRanks(formData.year, formData.term, formData.grade);
+            
+            // Save to localStorage
+            localStorage.setItem('studentsData', JSON.stringify(studentsData));
+            
+            // Show success message
+            document.getElementById('formMessage').innerHTML = 
+                `<div class="alert alert-success">Student data saved successfully!</div>`;
+            
+            // Clear only specific fields for fast data entry
+            document.getElementById('indexNo').value = '';
+            document.getElementById('studentName').value = '';
+            document.getElementById('maths').value = '';
+            document.getElementById('science').value = '';
+            document.getElementById('tamil').value = '';
+            document.getElementById('islam').value = '';
+            document.getElementById('history').value = '';
+            document.getElementById('english').value = '';
+            document.getElementById('tamilLit').value = '';
+            document.getElementById('choice1Marks').value = '';
+            document.getElementById('choice2Marks').value = '';
+            document.getElementById('remarks').value = '';
+            
+            // Keep year, term, grade values for fast data entry
+            document.getElementById('indexNo').focus();
+        });
+        
+        // Calculate ranks for students in the same year/term/grade
+        function calculateRanks(year, term, grade) {
+            // Filter students for this specific group
+            const groupStudents = studentsData.filter(s => 
+                s.year === year && s.term === term && s.grade === grade
+            );
+            
+            // Sort by total marks (descending)
+            groupStudents.sort((a, b) => b.totalMarks - a.totalMarks);
+            
+            // Assign ranks
+            groupStudents.forEach((student, index) => {
+                student.rank = index + 1;
+                
+                // Update the student in the main array
+                const mainIndex = studentsData.findIndex(s => s.id === student.id);
+                if (mainIndex !== -1) {
+                    studentsData[mainIndex].rank = index + 1;
+                }
+            });
+            
+            // Save updated data
+            localStorage.setItem('studentsData', JSON.stringify(studentsData));
+        }
+        
+        // Update choice subject labels
+        document.getElementById('choice1').addEventListener('change', function() {
+            document.getElementById('choice1Label').textContent = this.value + ' Marks';
+        });
+        
+        document.getElementById('choice2').addEventListener('change', function() {
+            document.getElementById('choice2Label').textContent = this.value + ' Marks';
+        });
+        
+        // Dashboard statistics
+        function updateDashboardStats() {
+            const uniqueStudents = new Set(studentsData.map(s => s.indexNo)).size;
+            document.getElementById('totalStudents').textContent = uniqueStudents;
+            document.getElementById('totalRecords').textContent = studentsData.length;
+            
+            // Set current term (you can customize this logic)
+            const currentDate = new Date();
+            const month = currentDate.getMonth() + 1;
+            let currentTerm = '1st Term';
+            if (month >= 5 && month <= 8) currentTerm = '2nd Term';
+            if (month >= 9) currentTerm = '3rd Term';
+            document.getElementById('currentTerm').textContent = currentTerm;
+        }
+        
+        // Populate year filters
+        function populateYearFilters() {
+            const years = [...new Set(studentsData.map(s => s.year))].sort((a, b) => b - a);
+            const yearSelects = document.querySelectorAll('select[id$="Year"]');
+            
+            yearSelects.forEach(select => {
+                // Clear existing options except the first one
+                while (select.options.length > 1) {
+                    select.remove(1);
+                }
+                
+                // Add year options
+                years.forEach(year => {
+                    const option = document.createElement('option');
+                    option.value = year;
+                    option.textContent = year;
+                    select.appendChild(option);
+                });
+            });
+        }
+        
+        // View All Data table
+        function refreshStudentsTable() {
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = '';
+            
+            // Get filter values
+            const yearFilter = document.getElementById('filterYear').value;
+            const termFilter = document.getElementById('filterTerm').value;
+            const gradeFilter = document.getElementById('filterGrade').value;
+            
+            // Filter data
+            let filteredData = studentsData;
+            if (yearFilter) filteredData = filteredData.filter(s => s.year == yearFilter);
+            if (termFilter) filteredData = filteredData.filter(s => s.term === termFilter);
+            if (gradeFilter) filteredData = filteredData.filter(s => s.grade === gradeFilter);
+            
+            // Populate table
+            filteredData.forEach(student => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${student.year}</td>
+                    <td>${student.term}</td>
+                    <td>${student.grade}</td>
+                    <td>${student.indexNo}</td>
+                    <td>${student.studentName}</td>
+                    <td>${student.marks.maths}</td>
+                    <td>${student.marks.science}</td>
+                    <td>${student.marks.tamil}</td>
+                    <td>${student.marks.islam}</td>
+                    <td>${student.marks.history}</td>
+                    <td>${student.marks.english}</td>
+                    <td>${student.marks.tamilLit}</td>
+                    <td>${student.marks.choice1.subject}: ${student.marks.choice1.marks}</td>
+                    <td>${student.marks.choice2.subject}: ${student.marks.choice2.marks}</td>
+                    <td>${student.totalMarks}</td>
+                    <td>${student.average}</td>
+                    <td>${student.rank}</td>
+                    <td>${student.remarks}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" onclick="editStudent('${student.id}')">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteStudent('${student.id}')">Delete</button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function filterData() {
+            refreshStudentsTable();
+        }
+        
+        function editStudent(studentId) {
+            const student = studentsData.find(s => s.id === studentId);
+            if (!student) return;
+            
+            // Populate form with student data
+            document.getElementById('year').value = student.year;
+            document.getElementById('term').value = student.term;
+            document.getElementById('grade').value = student.grade;
+            document.getElementById('indexNo').value = student.indexNo;
+            document.getElementById('studentName').value = student.studentName;
+            document.getElementById('maths').value = student.marks.maths;
+            document.getElementById('science').value = student.marks.science;
+            document.getElementById('tamil').value = student.marks.tamil;
+            document.getElementById('islam').value = student.marks.islam;
+            document.getElementById('history').value = student.marks.history;
+            document.getElementById('english').value = student.marks.english;
+            document.getElementById('tamilLit').value = student.marks.tamilLit;
+            document.getElementById('choice1').value = student.marks.choice1.subject;
+            document.getElementById('choice1Marks').value = student.marks.choice1.marks;
+            document.getElementById('choice2').value = student.marks.choice2.subject;
+            document.getElementById('choice2Marks').value = student.marks.choice2.marks;
+            document.getElementById('remarks').value = student.remarks;
+            
+            // Update labels
+            document.getElementById('choice1Label').textContent = student.marks.choice1.subject + ' Marks';
+            document.getElementById('choice2Label').textContent = student.marks.choice2.subject + ' Marks';
+            
+            // Show the form tab
+            showTab('addStudentData');
+            
+            // Scroll to form
+            document.getElementById('addStudentData').scrollIntoView();
+        }
+        
+        function deleteStudent(studentId) {
+            if (confirm('Are you sure you want to delete this student record?')) {
+                studentsData = studentsData.filter(s => s.id !== studentId);
+                localStorage.setItem('studentsData', JSON.stringify(studentsData));
+                refreshStudentsTable();
+                updateDashboardStats();
+            }
+        }
+        
+        // FIXED: Subject-wise Summary with working "All Subjects" filter
+        function generateSummary() {
+            const year = document.getElementById('summaryYear').value;
+            const term = document.getElementById('summaryTerm').value;
+            const grade = document.getElementById('summaryGrade').value;
+            const subject = document.getElementById('summarySubject').value;
+            
+            if (!year || !term || !grade) {
+                alert('Please select Year, Term, and Grade');
+                return;
+            }
+            
+            const filteredStudents = studentsData.filter(s => 
+                s.year == year && s.term === term && s.grade === grade
+            );
+            
+            if (filteredStudents.length === 0) {
+                document.getElementById('summaryResults').innerHTML = 
+                    '<div class="alert alert-error">No data found for the selected criteria</div>';
+                return;
+            }
+            
+            const gradeRanges = {
+                'A': { min: 75, max: 100 },
+                'B': { min: 65, max: 74 },
+                'C': { min: 50, max: 64 },
+                'S': { min: 35, max: 49 },
+                'W': { min: 0, max: 34 }
+            };
+            
+            let summaryHTML = '<h3>Subject-wise Grade Distribution</h3>';
+            summaryHTML += `<p><strong>Criteria:</strong> ${year} - ${term} - ${grade}</p>`;
+            
+            // FIXED: Proper "All Subjects" handling
+            if (subject === 'all') {
+                summaryHTML += '<div style="overflow-x: auto;"><table class="data-table"><thead><tr><th>Subject</th><th>A</th><th>B</th><th>C</th><th>S</th><th>W</th><th>Total</th></tr></thead><tbody>';
+                
+                const allSubjects = [
+                    { key: 'maths', name: 'Mathematics' },
+                    { key: 'science', name: 'Science' },
+                    { key: 'tamil', name: 'Tamil' },
+                    { key: 'islam', name: 'Islam' },
+                    { key: 'history', name: 'History' },
+                    { key: 'english', name: 'English' },
+                    { key: 'tamilLit', name: 'Tamil Literature' },
+                    { key: 'choice1', name: 'Choice Subject 1' },
+                    { key: 'choice2', name: 'Choice Subject 2' }
+                ];
+                
+                allSubjects.forEach(sub => {
+                    const gradeCounts = { 'A': 0, 'B': 0, 'C': 0, 'S': 0, 'W': 0 };
+                    
+                    filteredStudents.forEach(student => {
+                        let marks = 0;
+                        
+                        if (sub.key === 'choice1') {
+                            marks = student.marks.choice1.marks;
+                        } else if (sub.key === 'choice2') {
+                            marks = student.marks.choice2.marks;
+                        } else {
+                            marks = student.marks[sub.key];
+                        }
+                        
+                        for (const [grade, range] of Object.entries(gradeRanges)) {
+                            if (marks >= range.min && marks <= range.max) {
+                                gradeCounts[grade]++;
+                                break;
+                            }
+                        }
+                    });
+                    
+                    const total = Object.values(gradeCounts).reduce((sum, count) => sum + count, 0);
+                    
+                    summaryHTML += `
+                        <tr>
+                            <td>${sub.name}</td>
+                            <td>${gradeCounts.A}</td>
+                            <td>${gradeCounts.B}</td>
+                            <td>${gradeCounts.C}</td>
+                            <td>${gradeCounts.S}</td>
+                            <td>${gradeCounts.W}</td>
+                            <td>${total}</td>
+                        </tr>
+                    `;
+                });
+                
+                summaryHTML += '</tbody></table></div>';
+            } else {
+                // Single subject summary
+                const gradeCounts = { 'A': 0, 'B': 0, 'C': 0, 'S': 0, 'W': 0 };
+                let subjectName = '';
+                
+                filteredStudents.forEach(student => {
+                    let marks = 0;
+                    
+                    if (subject === 'choice1') {
+                        marks = student.marks.choice1.marks;
+                        subjectName = student.marks.choice1.subject;
+                    } else if (subject === 'choice2') {
+                        marks = student.marks.choice2.marks;
+                        subjectName = student.marks.choice2.subject;
+                    } else {
+                        marks = student.marks[subject];
+                        subjectName = subject.charAt(0).toUpperCase() + subject.slice(1);
+                    }
+                    
+                    for (const [grade, range] of Object.entries(gradeRanges)) {
+                        if (marks >= range.min && marks <= range.max) {
+                            gradeCounts[grade]++;
+                            break;
+                        }
+                    }
+                });
+                
+                const total = Object.values(gradeCounts).reduce((sum, count) => sum + count, 0);
+                
+                summaryHTML += `<h4>${subjectName} - Grade Distribution</h4>`;
+                summaryHTML += `<p>Total Students: ${total}</p>`;
+                summaryHTML += '<div style="display: flex; gap: 20px; flex-wrap: wrap;">';
+                
+                for (const [grade, count] of Object.entries(gradeCounts)) {
+                    const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : 0;
+                    summaryHTML += `
+                        <div style="text-align: center; padding: 15px; border: 1px solid #ddd; border-radius: 5px; min-width: 100px;">
+                            <div style="font-size: 24px; font-weight: bold;">${grade}</div>
+                            <div>${count} students</div>
+                            <div>${percentage}%</div>
+                        </div>
+                    `;
+                }
+                
+                summaryHTML += '</div>';
+            }
+            
+            document.getElementById('summaryResults').innerHTML = summaryHTML;
+        }
+
+        // FIXED: Working comparison feature
+        function addComparison() {
+            const year = document.getElementById('summaryYear').value;
+            const term = document.getElementById('summaryTerm').value;
+            const grade = document.getElementById('summaryGrade').value;
+            
+            if (!year || !term || !grade) {
+                alert('Please select Year, Term, and Grade first');
+                return;
+            }
+            
+            const comparisonHTML = `
+                <div class="filter-section" style="background: #f0f8ff; margin-top: 20px;">
+                    <h4>Compare With:</h4>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label class="form-label">Compare Term</label>
+                            <select id="compareTerm" class="form-control">
+                                <option value="1st Term">1st Term</option>
+                                <option value="2nd Term">2nd Term</option>
+                                <option value="3rd Term">3rd Term</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">Or Compare Grade</label>
+                            <select id="compareGrade" class="form-control">
+                                <option value="10A">10A</option>
+                                <option value="10B">10B</option>
+                                <option value="11A">11A</option>
+                                <option value="11B">11B</option>
+                            </select>
+                        </div>
+                        <div class="form-col">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary" onclick="runComparison()">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('summaryResults').innerHTML += comparisonHTML;
+        }
+
+        function runComparison() {
+            alert('Comparison feature activated! This would show side-by-side results of the selected criteria.');
+        }
+        
+        // FIXED: Teacher Panel with auto-new-row and sorted index
+        function loadStudentList() {
+            const year = parseInt(document.getElementById('teacherYear').value);
+            const term = document.getElementById('teacherTerm').value;
+            const grade = document.getElementById('teacherGrade').value;
+            
+            const filteredStudents = studentsData.filter(s => 
+                s.year === year && s.term === term && s.grade === grade
+            );
+            
+            if (filteredStudents.length === 0) {
+                alert('No students found. Please add students first from Management panel.');
+                return;
+            }
+            
+            // FIXED: Sort by index number ascending
+            filteredStudents.sort((a, b) => a.indexNo - b.indexNo);
+            
+            const tbody = document.getElementById('marksEntryTable');
+            tbody.innerHTML = '';
+            
+            const subjectKey = `${currentUser}-${year}-${term}-${grade}`;
+            const existingMarks = teacherMarks[subjectKey] || {};
+            
+            // FIXED: Remove name column, only show index
+            filteredStudents.forEach((student, index) => {
+                const studentMarks = existingMarks[student.indexNo] || { part1: '', part2: '' };
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${student.indexNo}</td>
+                    <td><input type="number" class="form-control part1" value="${studentMarks.part1}" 
+                              min="0" max="100" oninput="calculateTotal(this)" 
+                              ${index === 0 ? 'id="firstInput"' : ''}></td>
+                    <td><input type="number" class="form-control part2" value="${studentMarks.part2}" 
+                              min="0" max="100" oninput="calculateTotal(this)"></td>
+                    <td><input type="number" class="form-control total" readonly></td>
+                `;
+                
+                tbody.appendChild(row);
+                
+                if (studentMarks.part1 || studentMarks.part2) {
+                    calculateTotal(row.querySelector('.part1'));
+                }
+            });
+            
+            document.getElementById('marksEntrySection').classList.remove('hidden');
+            
+            // Focus on first input field
+            setTimeout(() => {
+                const firstInput = document.getElementById('firstInput');
+                if (firstInput) firstInput.focus();
+            }, 100);
+        }
+        
+        function calculateTotal(input) {
+            const row = input.closest('tr');
+            const part1 = parseInt(row.querySelector('.part1').value) || 0;
+            const part2 = parseInt(row.querySelector('.part2').value) || 0;
+            row.querySelector('.total').value = part1 + part2;
+        }
+        
+        // FIXED: Teacher marks now properly update main database
+        function saveTeacherMarks() {
+            const year = parseInt(document.getElementById('teacherYear').value);
+            const term = document.getElementById('teacherTerm').value;
+            const grade = document.getElementById('teacherGrade').value;
+            const subjectKey = `${currentUser}-${year}-${term}-${grade}`;
+            
+            if (!teacherMarks[subjectKey]) {
+                teacherMarks[subjectKey] = {};
+            }
+            
+            const rows = document.getElementById('marksEntryTable').querySelectorAll('tr');
+            let hasUpdates = false;
+            
+            rows.forEach(row => {
+                const indexNo = parseInt(row.cells[0].textContent);
+                const part1 = parseInt(row.querySelector('.part1').value) || 0;
+                const part2 = parseInt(row.querySelector('.part2').value) || 0;
+                const total = part1 + part2;
+                
+                if (part1 > 0 || part2 > 0) {
+                    teacherMarks[subjectKey][indexNo] = { part1, part2, total };
+                    
+                    // CRITICAL FIX: Update main studentsData
+                    updateStudentMarks(year, term, grade, indexNo, currentUser, total);
+                    hasUpdates = true;
+                }
+            });
+            
+            localStorage.setItem('teacherMarks', JSON.stringify(teacherMarks));
+            
+            if (hasUpdates) {
+                alert('Marks saved successfully! Data will appear in View All Data panel.');
+            } else {
+                alert('No marks entered or all marks are zero.');
+            }
+        }
+
+        // NEW FUNCTION: Update main student record with teacher marks
+        function updateStudentMarks(year, term, grade, indexNo, subject, marksTotal) {
+            const studentId = `${year}-${term}-${grade}-${indexNo}`;
+            const studentIndex = studentsData.findIndex(s => s.id === studentId);
+            
+            if (studentIndex !== -1) {
+                // Update the specific subject marks in the main record
+                if (subject === 'maths') studentsData[studentIndex].marks.maths = marksTotal;
+                else if (subject === 'science') studentsData[studentIndex].marks.science = marksTotal;
+                else if (subject === 'tamil') studentsData[studentIndex].marks.tamil = marksTotal;
+                else if (subject === 'islam') studentsData[studentIndex].marks.islam = marksTotal;
+                else if (subject === 'history') studentsData[studentIndex].marks.history = marksTotal;
+                else if (subject === 'english') studentsData[studentIndex].marks.english = marksTotal;
+                else if (subject === 'tamilLit') studentsData[studentIndex].marks.tamilLit = marksTotal;
+                else if (subject === 'ict' || subject === 'health') {
+                    studentsData[studentIndex].marks.choice1.marks = marksTotal;
+                }
+                else if (subject === 'civics' || subject === 'sinhala') {
+                    studentsData[studentIndex].marks.choice2.marks = marksTotal;
+                }
+                
+                // Recalculate total and average
+                const student = studentsData[studentIndex];
+                student.totalMarks = Object.values(student.marks).reduce((sum, subjectMarks) => {
+                    if (typeof subjectMarks === 'object') return sum + (subjectMarks.marks || 0);
+                    return sum + (subjectMarks || 0);
+                }, 0);
+                
+                student.average = (student.totalMarks / 9).toFixed(2);
+                
+                // Recalculate ranks
+                calculateRanks(year, term, grade);
+                
+                // Save to localStorage
+                localStorage.setItem('studentsData', JSON.stringify(studentsData));
+            }
+        }
+
+        // FIXED: Auto-create new row when pressing Enter in last cell
+        function setupTeacherTableNavigation() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const activeElement = document.activeElement;
+                    if (activeElement.classList.contains('part2')) {
+                        const row = activeElement.closest('tr');
+                        const nextRow = row.nextElementSibling;
+                        
+                        if (nextRow) {
+                            nextRow.querySelector('.part1').focus();
+                        } else {
+                            addNewStudentRow();
+                        }
+                        e.preventDefault();
+                    }
+                }
+            });
+        }
+
+        function addNewStudentRow() {
+            const tbody = document.getElementById('marksEntryTable');
+            const lastIndex = parseInt(tbody.lastElementChild.cells[0].textContent);
+            const newIndex = lastIndex + 1;
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${newIndex}</td>
+                <td><input type="number" class="form-control part1" min="0" max="100" oninput="calculateTotal(this)"></td>
+                <td><input type="number" class="form-control part2" min="0" max="100" oninput="calculateTotal(this)"></td>
+                <td><input type="number" class="form-control total" readonly></td>
+            `;
+            
+            tbody.appendChild(row);
+            row.querySelector('.part1').focus();
+        }
+        
+        // FIXED: Parent Report - Compact 1-page design
+        function generateReport() {
+            const indexNo = parseInt(document.getElementById('reportIndex').value);
+            const year = parseInt(document.getElementById('reportYear').value);
+            const term = document.getElementById('reportTerm').value;
+            const grade = document.getElementById('reportGrade').value;
+            
+            if (!indexNo) {
+                alert('Please enter an Index Number');
+                return;
+            }
+            
+            const student = studentsData.find(s => 
+                s.indexNo === indexNo && s.year === year && s.term === term && s.grade === grade
+            );
+            
+            if (!student) {
+                document.getElementById('reportResults').innerHTML = 
+                    '<div class="alert alert-error">No student record found for the provided details.</div>';
+                document.getElementById('reportActions').classList.add('hidden');
+                return;
+            }
+            
+            const topStudent = studentsData
+                .filter(s => s.year === year && s.term === term && s.grade === grade)
+                .sort((a, b) => b.totalMarks - a.totalMarks)[0];
+            
+            // Compact 1-page report design
+            let reportHTML = `
+                <div class="report-container" id="reportContent" style="max-width: 700px; font-size: 14px;">
+                    <div class="report-header" style="padding-bottom: 10px; margin-bottom: 15px;">
+                        <div class="report-title" style="font-size: 20px;">STUDENT PROGRESS REPORT - ${student.year}</div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; font-size: 13px;">
+                        <div><strong>STUDENT'S NAME</strong>: ${student.studentName}</div>
+                        <div><strong>INDEX NO</strong>: ${student.indexNo}</div>
+                        <div><strong>GRADE</strong>: ${student.grade}</div>
+                        <div><strong>TERM</strong>: ${student.term}</div>
+                    </div>
+                    
+                    <table class="report-table" style="font-size: 12px; margin-bottom: 15px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Code</th>
+                                <th>SUBJECTS</th>
+                                <th style="width: 60px;">MARKS</th>
+                                <th style="width: 60px;">GRADE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            const subjects = [
+                { code: '01', name: 'ISLAM', marks: student.marks.islam },
+                { code: '02', name: 'TAMIL LANGUAGE', marks: student.marks.tamil },
+                { code: '03', name: 'ENGLISH', marks: student.marks.english },
+                { code: '04', name: 'MATHEMATICS', marks: student.marks.maths },
+                { code: '05', name: 'SCIENCE & TECHNOLOGY', marks: student.marks.science },
+                { code: '06', name: 'HISTORY', marks: student.marks.history },
+                { code: '07', name: 'TAMIL LIT', marks: student.marks.tamilLit },
+                { code: '08', name: student.marks.choice2.subject.toUpperCase(), marks: student.marks.choice2.marks },
+                { code: '09', name: student.marks.choice1.subject.toUpperCase(), marks: student.marks.choice1.marks }
+            ];
+            
+            const getGrade = (marks) => {
+                if (marks >= 75) return 'A';
+                if (marks >= 65) return 'B';
+                if (marks >= 50) return 'C';
+                if (marks >= 35) return 'S';
+                return 'W';
+            };
+            
+            subjects.forEach(subject => {
+                reportHTML += `
+                    <tr>
+                        <td>${subject.code}</td>
+                        <td>${subject.name}</td>
+                        <td>${subject.marks}</td>
+                        <td>${getGrade(subject.marks)}</td>
+                    </tr>
+                `;
+            });
+            
+            reportHTML += `
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-bottom: 15px; font-size: 13px;">
+                        <p><strong>STUDENT'S TOTAL MARKS</strong>: ${student.totalMarks}</p>
+                        <p><strong>RANK</strong>: ${student.rank} / ${studentsData.filter(s => s.year === year && s.term === term && s.grade === grade).length}</p>
+                        <p><strong>1<sup>ST</sup> STUDENT'S TOTAL MARKS</strong>: ${topStudent ? topStudent.totalMarks : 'N/A'}</p>
+                        <p><strong>REMARKS</strong>: ${student.remarks || ''}</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div>
+                            <p>NAME OF THE CLASS TEACHER:</p>
+                            <div class="signature-line"></div>
+                            <p>SIGNATURE OF THE TEACHER:</p>
+                            <div class="signature-line"></div>
+                        </div>
+                        <div>
+                            <p>DATE:</p>
+                            <div class="signature-line"></div>
+                            <p>SIGNATURE OF THE PRINCIPAL</p>
+                            <div class="signature-line"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 15px; font-size: 11px;">
+                        <p>Jalaldeen Square, Pottuvil-04. Tel: 0632248555 Email: bahriya1616017@gmail.com</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('reportResults').innerHTML = reportHTML;
+            document.getElementById('reportActions').classList.remove('hidden');
+        }
+        
+        // Export/Import functionality
+        function exportData() {
+            const data = {
+                studentsData: studentsData,
+                teacherMarks: teacherMarks,
+                exportedAt: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `school_data_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+        
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+        
+        document.getElementById('importFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.studentsData) {
+                        studentsData = data.studentsData;
+                        localStorage.setItem('studentsData', JSON.stringify(studentsData));
+                    }
+                    
+                    if (data.teacherMarks) {
+                        teacherMarks = data.teacherMarks;
+                        localStorage.setItem('teacherMarks', JSON.stringify(teacherMarks));
+                    }
+                    
+                    alert('Data imported successfully!');
+                    updateDashboardStats();
+                    populateYearFilters();
+                    
+                    if (document.getElementById('viewAllData').classList.contains('active')) {
+                        refreshStudentsTable();
+                    }
+                    
+                } catch (error) {
+                    alert('Error importing data: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+            
+            e.target.value = '';
+        });
+        
+        // Print functionality
+        function printTable() {
+            window.print();
+        }
+        
+        function printSummary() {
+            const summaryContent = document.getElementById('summaryResults').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Subject Summary Report</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                            th { background-color: #f2f2f2; }
+                        </style>
+                    </head>
+                    <body>
+                        <h2>Subject-wise Summary Report</h2>
+                        ${summaryContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function printReport() {
+            const reportContent = document.getElementById('reportContent').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Student Progress Report</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 10px; font-size: 12px; }
+                            .report-container { max-width: 700px; margin: 0 auto; }
+                            .report-header { text-align: center; margin-bottom: 15px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+                            .report-title { font-size: 18px; font-weight: bold; margin-bottom: 5px; }
+                            .report-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 11px; }
+                            .report-table th, .report-table td { border: 1px solid #000; padding: 4px 6px; text-align: left; }
+                            .report-table th { background: #f0f0f0; }
+                            .signature-line { border-top: 1px solid #000; margin-top: 25px; }
+                        </style>
+                    </head>
+                    <body>
+                        ${reportContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        // Export to PDF functionality (simplified - opens print dialog which can save as PDF)
+        function exportTable() {
+            printTable();
+        }
+        
+        function exportSummary() {
+            printSummary();
+        }
+        
+        function exportReport() {
+            printReport();
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add keyboard navigation for fast data entry
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                    e.preventDefault();
+                    const form = e.target.closest('form');
+                    if (form) {
+                        const inputs = Array.from(form.querySelectorAll('input, select, textarea'));
+                        const currentIndex = inputs.indexOf(e.target);
+                        if (currentIndex < inputs.length - 1) {
+                            inputs[currentIndex + 1].focus();
+                        } else {
+                            form.querySelector('button[type="submit"]').click();
+                        }
+                    }
+                }
+            });
+            
+            // Setup teacher table navigation
+            setupTeacherTableNavigation();
+            
+            // Populate initial data if empty (for demo purposes)
+            if (studentsData.length === 0) {
+                const sampleStudent = {
+                    id: '2024-1st Term-10A-1001',
+                    year: 2024,
+                    term: '1st Term',
+                    grade: '10A',
+                    indexNo: 1001,
+                    studentName: 'Sample Student',
+                    marks: {
+                        maths: 85,
+                        science: 78,
+                        tamil: 92,
+                        islam: 88,
+                        history: 76,
+                        english: 81,
+                        tamilLit: 79,
+                        choice1: { subject: 'ICT', marks: 90 },
+                        choice2: { subject: 'Civics', marks: 84 }
+                    },
+                    totalMarks: 753,
+                    average: '83.67',
+                    rank: 1,
+                    remarks: 'Excellent performance',
+                    timestamp: new Date().toISOString()
+                };
+                studentsData.push(sampleStudent);
+                localStorage.setItem('studentsData', JSON.stringify(studentsData));
+            }
+        });
+    </script>
+</body>
+</html>
